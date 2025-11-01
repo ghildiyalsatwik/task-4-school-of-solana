@@ -11,7 +11,6 @@
 ///-------------------------------------------------------------------------------
 
 use anchor_lang::prelude::*;
-use anchor_lang::solana_program::hash::hash;
 
 use crate::states::*;
 
@@ -22,6 +21,10 @@ pub fn remove_comment(_ctx: Context<RemoveCommentContext>) -> Result<()> {
 #[derive(Accounts)]
 pub struct RemoveCommentContext<'info> {
     // TODO: Add required account constraints
+    #[account(mut)]
     pub comment_author: Signer<'info>,
+    #[account(mut,
+    close = comment_author,
+    has_one = comment_author)]
     pub comment: Account<'info, Comment>,
 }
